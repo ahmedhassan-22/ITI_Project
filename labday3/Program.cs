@@ -71,14 +71,14 @@ namespace ITI
         static void Delete(int[,] Arr, int StudentId)
         {
           
-            for (int row = 0; row < Arr.GetLength(0); row++)
+            for (int row = 0; row < Arr.GetLength(0)  ; row++)
             {
-                if (row == StudentId - 1)
-                    for (int col = 0; col < Arr.GetLength(1) - 1; col++)
+                if (row == StudentId  )
+                    for (int col = 0; col < Arr.GetLength(1) -1 ; col++)
                 {
-
-                    Arr[StudentId, col] = Arr[StudentId, col + 1];
-                }
+                        Arr[StudentId, col] = Arr[StudentId + 1, col];                       
+                       
+                    }
             }
         }
         static void Display(int[,] Arr, int StudentIndex)
@@ -132,9 +132,17 @@ namespace ITI
                     case 3:
                         Console.Write($"Enter Student ID To Delete: ");
                          id = int.Parse(Console.ReadLine() ?? "");
-                        if (id == student)
-                            Delete(Arr,id);
-                        Console.WriteLine("Done");
+                        if (id >= 1 && id <= student)
+                        {
+                            Delete(Arr, id - 1);
+                            student--;
+                            Console.WriteLine("Done");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid Student ID.");
+                        }
+
                         Console.WriteLine();
                         break;
                     case 4:
